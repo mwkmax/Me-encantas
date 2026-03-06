@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cass ✨</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+height:100vh;
+background:radial-gradient(circle at bottom,#090922,#000);
+font-family:Arial;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+}
+
+/* estrellas */
+
+.stars{
+position:absolute;
+width:200%;
+height:200%;
+background:transparent;
+animation:spaceMove 120s linear infinite;
+}
+
+@keyframes spaceMove{
+from{transform:translate(0,0)}
+to{transform:translate(-500px,-500px)}
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+opacity:0.8;
+}
+
+/* Jupiter */
+
+.jupiter{
+position:absolute;
+right:8%;
+top:10%;
+width:160px;
+height:160px;
+border-radius:50%;
+background:linear-gradient(
+#c9905b,
+#e0b07a,
+#b8733e,
+#e0b07a,
+#c9905b
+);
+box-shadow:0 0 40px rgba(255,200,150,0.7);
+animation:rotatePlanet 60s linear infinite;
+}
+
+@keyframes rotatePlanet{
+from{transform:rotate(0deg)}
+to{transform:rotate(360deg)}
+}
+
+/* corazón */
+
+.heart{
+position:relative;
+width:130px;
+height:130px;
+transform:rotate(-45deg);
+background:#8a2be2;
+animation:beat 1s infinite;
+margin-top:20px;
+}
+
+.heart:before,
+.heart:after{
+content:"";
+position:absolute;
+width:130px;
+height:130px;
+background:#8a2be2;
+border-radius:50%;
+}
+
+.heart:before{
+top:-65px;
+left:0;
+}
+
+.heart:after{
+left:65px;
+top:0;
+}
+
+@keyframes beat{
+0%{transform:rotate(-45deg) scale(1)}
+25%{transform:rotate(-45deg) scale(1.1)}
+50%{transform:rotate(-45deg) scale(1)}
+75%{transform:rotate(-45deg) scale(1.15)}
+100%{transform:rotate(-45deg) scale(1)}
+}
+
+/* corazones flotando */
+
+.floatHeart{
+position:absolute;
+color:#c084ff;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+from{
+transform:translateY(0);
+opacity:1;
+}
+to{
+transform:translateY(-600px);
+opacity:0;
+}
+}
+
+#contador{
+margin-top:25px;
+font-size:22px;
+}
+
+h1{
+font-weight:500;
+z-index:2;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="jupiter"></div>
+
+<h1>
+Cass ✨<br>
+Desde que entraste a mi universo,<br>
+cada segundo te amo más
+</h1>
+
+<div class="heart"></div>
+
+<div id="contador">0 segundos amándote</div>
+
+<script>
+
+/* estrellas */
+
+const stars=document.getElementById("stars")
+
+for(let i=0;i<200;i++){
+let star=document.createElement("div")
+star.className="star"
+star.style.left=Math.random()*2000+"px"
+star.style.top=Math.random()*2000+"px"
+stars.appendChild(star)
+}
+
+/* contador */
+
+let segundos=0
+
+setInterval(()=>{
+segundos++
+document.getElementById("contador").innerText=
+segundos+" segundos amándote"
+},1000)
+
+/* corazones flotando */
+
+setInterval(()=>{
+let h=document.createElement("div")
+h.className="floatHeart"
+h.innerHTML="💜"
+
+h.style.left=Math.random()*100+"%"
+h.style.bottom="0px"
+
+document.body.appendChild(h)
+
+setTimeout(()=>{
+h.remove()
+},6000)
+
+},800)
+
+</script>
+
+</body>
+</html>
